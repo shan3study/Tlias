@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- namespace 必须 = Mapper 接口的全限定类名 -->
+<mapper namespace="com.study.mapper.EmpMapper">
+
+    <!-- id 必须 = Mapper 接口的方法名 -->
+    <!-- resultType 必须 = 返回的实体类全限定名 -->
+    <select id="list" resultType="com.study.pojo.Emp">
+        select e.*,d.name as dept_name from emp e left join dept d on e.dept_id = d.id
+        <where>
+            <if test="name != null and name != ''">
+                and e.name like concat('%',#{name},'%')
+            </if>
+            <if test="gender!= null">
+                and e.gender = #{gender}
+            </if>
+            <if test="begin != null and end != null">
+                and e.entry_date between #{begin} and #{end}
+            </if>
+        </where>
+        order by e.update_time desc
+    </select>
+
+
+    <!-- 删除员工 -->
+    <delete id="deleteByids">
+        delete from emp where id in
+        <foreach collection="ids" item="id" open="(" close=")" separator=",">
+            #{id}
+        </foreach>
+    </delete>
+
+    <!-- 添加员工 -->
+    <insert id="insert" parameterType="com.study.pojo.Emp" useGeneratedKeys="true" keyProperty="id">
+        insert into emp (username,name,gender,phone,image,dept_id,entry_date,job,salary,create_time,update_time) values
+        (#{username},#{name},#{gender},#{phone},#{image},#{deptId},#{entryDate},#{job},#{salary},#{createTime},#{updateTime})
+    </insert>
+
+    <!-- 根据id查询员工基本信息 -->
+    <select id="selectById" resultType="com.study.pojo.Emp">
+        select * from emp where id = #{id}
+    </select>
+
+    <!-- 修改员工基本信息 -->
+    <update id="update">
+        update emp
+        set
+            username = #{username},
+            name = #{name},
+            gender = #{gender},
+            phone = #{phone},
+            image = #{image},
+            dept_id = #{deptId},
+            entry_date = #{entryDate},
+            job = #{job},
+            salary = #{salary},
+            update_time = #{updateTime}
+        where id = #{id}
+    </update>
+
+    <!-- 统计各个职位的员工人数 -->
+    <select id="getEmpJobData" resultType="java.util.Map">
+        select (case
+            when job = 1 then '班主任'
+            when job = 2 then '讲师'
+            when job = 3 then '学工主管'
+            when job = 4 then '教研主管'
+            when job = 5 then '咨询师'
+            else '其他' end) pos
+        ,count(*) num from emp group by job order by num desc
+    </select>
+
+    <!-- 统计员工性别人数 -->
+    <select id="getEmpGenderData" resultType="java.util.Map">
+        select (case
+                    when gender=1 then '男性员工'
+                    when gender=2 then '女性员工'
+                    else '其他'
+            end) name
+             ,count(*) value from emp group by gender
+    </select>
+
+    <!-- 查询所有员工 -->
+    <select id="listAll" resultType="com.study.pojo.Emp">
+        select e.*,d.name as dept_name from emp e left join dept d on e.dept_id = d.id
+    </select>
+
+    <!-- 登录员工 -->
+    <select id="selectByUsernameAndPassword" resultType="com.study.pojo.Login">
+        select id,username,name from emp where username = #{username} and password = #{password}
+    </select>
+</mapper>

@@ -1,0 +1,16 @@
+com\study\pojo\Result.class
+com\study\pojo\EmpLog.class
+com\study\pojo\StudentQueryParm.class
+com\study\pojo\ClazzQueryParm.class
+com\study\pojo\Emp.class
+com\study\pojo\Login.class
+com\study\pojo\LogQueryParm.class
+com\study\pojo\PageResult.class
+com\study\pojo\StudentList.class
+com\study\pojo\EmpExpr.class
+com\study\pojo\Dept.class
+com\study\pojo\Clazz.class
+com\study\pojo\EmpQueryParm.class
+com\study\pojo\JobOption.class
+com\study\pojo\OperateLog.class
+com\study\pojo\Student.class
